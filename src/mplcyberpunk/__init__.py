@@ -18,6 +18,11 @@ __author__ = "Dominik Haitz <dominik.haitz@gmx.de>"
 __all__ = []
 
 # register the included stylesheet in the mpl style library
+try:  # matplotlib >= 3.11 exposes these directly on matplotlib.style
+    from matplotlib.style import read_style_directory, update_nested_dict
+except ImportError:  # matplotlib < 3.11
+    from matplotlib.style.core import read_style_directory, update_nested_dict
+
 with importlib.resources.path("mplcyberpunk", "data") as data_path:
-    cyberpunk_stylesheets = mpl.style.core.read_style_directory(data_path)
-    mpl.style.core.update_nested_dict(mpl.style.library, cyberpunk_stylesheets)
+    cyberpunk_stylesheets = read_style_directory(data_path)
+    update_nested_dict(mpl.style.library, cyberpunk_stylesheets)
